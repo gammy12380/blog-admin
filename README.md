@@ -1,6 +1,6 @@
 # Blog Admin System
 
-文章管理系統（Blog Admin SPA）—— NEUTEC 前端職缺面試前作業。
+文章管理系統（Blog Admin SPA）。
 
 ## 開發框架與工具版本
 
