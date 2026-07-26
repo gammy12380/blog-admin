@@ -1,0 +1,49 @@
+<div class="article-list-page">
+  <div class="toolbar">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>搜尋標題</mat-label>
+      <mat-icon matPrefix>search</mat-icon>
+      <input matInput [formControl]="searchControl" placeholder="輸入標題關鍵字" />
+    </mat-form-field>
+
+    <button mat-flat-button color="primary" (click)="onCreate()">
+      <mat-icon>add</mat-icon>
+      新增文章
+    </button>
+  </div>
+
+  @if (loading()) {
+    <div class="loading-row">
+      <mat-spinner diameter="32" />
+    </div>
+  } @else if (error()) {
+    <div class="error-state">
+      <p>載入文章時發生錯誤，請稍後再試。</p>
+      <button mat-stroked-button color="primary" (click)="retry()">重試</button>
+    </div>
+  } @else if (articles().length === 0) {
+    <p class="empty-state">找不到符合條件的文章</p>
+  } @else {
+    <div class="article-table">
+      <div class="article-row header-row">
+        <div class="col title">標題</div>
+        <div class="col author">作者</div>
+        <div class="col date">建立時間</div>
+        <div class="col status">狀態</div>
+        <div class="col actions">操作</div>
+      </div>
+
+      @for (article of articles(); track article.id) {
+        <app-article-item [article]="article" (edit)="onEdit($event)" (delete)="onDelete($event)" />
+      }
+    </div>
+
+    <mat-paginator
+      [length]="total()"
+      [pageIndex]="pageIndex()"
+      [pageSize]="pageSize()"
+      [pageSizeOptions]="pageSizeOptions"
+      (page)="onPageChange($event)"
+    />
+  }
+</div>

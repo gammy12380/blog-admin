@@ -1,0 +1,49 @@
+<div class="article-form-page">
+  <h1>{{ articleId ? '編輯文章' : '新增文章' }}</h1>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>標題</mat-label>
+      <input matInput formControlName="title" />
+      @if (form.controls.title.hasError('required')) {
+        <mat-error>標題為必填</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>內容</mat-label>
+      <textarea matInput rows="8" formControlName="content"></textarea>
+      @if (form.controls.content.hasError('required')) {
+        <mat-error>內容為必填</mat-error>
+      }
+    </mat-form-field>
+
+    <div class="field-group">
+      <span class="field-label">標籤</span>
+      <div class="tags-list" formArrayName="tags">
+        @for (tag of availableTags; track tag; let i = $index) {
+          <mat-checkbox [formControlName]="i">{{ tag }}</mat-checkbox>
+        }
+      </div>
+    </div>
+
+    <div class="field-group">
+      <span class="field-label">發佈狀態</span>
+      <mat-radio-group formControlName="status">
+        <mat-radio-button value="draft">草稿</mat-radio-button>
+        <mat-radio-button value="published">發佈</mat-radio-button>
+      </mat-radio-group>
+    </div>
+
+    <div class="actions">
+      <button mat-button type="button" (click)="cancel()">取消</button>
+      <button mat-flat-button color="primary" type="submit" [disabled]="saving()">
+        @if (saving()) {
+          <mat-spinner diameter="20" />
+        } @else {
+          儲存
+        }
+      </button>
+    </div>
+  </form>
+</div>

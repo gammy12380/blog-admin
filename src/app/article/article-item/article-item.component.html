@@ -1,0 +1,18 @@
+<div class="article-row">
+  <div class="col title">{{ article().title }}</div>
+  <div class="col author">{{ article().author }}</div>
+  <div class="col date">{{ article().createdAt | date: 'yyyy/MM/dd' }}</div>
+  <div class="col status">
+    <span class="status-badge" [class.published]="article().status === 'published'">
+      {{ article().status === 'published' ? '已發布' : '草稿' }}
+    </span>
+  </div>
+  <div class="col actions">
+    <button mat-icon-button aria-label="編輯文章" (click)="edit.emit(article().id)">
+      <mat-icon>edit</mat-icon>
+    </button>
+    <button mat-icon-button color="warn" aria-label="刪除文章" (click)="delete.emit(article().id)">
+      <mat-icon>delete</mat-icon>
+    </button>
+  </div>
+</div>
